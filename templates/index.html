@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STARK AI - Intelligent Conversations</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">STARK<span>.</span>AI</div>
+</nav>
+
+<section class="hero">
+
+  <!-- LEFT: SKELETON WATCH -->
+  <div class="left-panel">
+    <div class="grain-overlay"></div>
+
+    <div class="timezone-panel" aria-label="Watch timezone selector">
+      <div class="timezone-primary">
+        <span class="timezone-kicker">Primary</span>
+        <span class="timezone-city" id="active-zone-label">India Time (IST)</span>
+      </div>
+      <div class="timezone-options" role="group" aria-label="Major timezone options">
+        <button class="timezone-btn is-active" type="button" data-timezone="Asia/Kolkata" data-label="India Time (IST)">IST</button>
+        <button class="timezone-btn" type="button" data-timezone="America/New_York" data-label="New York">NYC</button>
+        <button class="timezone-btn" type="button" data-timezone="Europe/London" data-label="London">LDN</button>
+        <button class="timezone-btn" type="button" data-timezone="Europe/Paris" data-label="Paris">PAR</button>
+        <button class="timezone-btn" type="button" data-timezone="Asia/Tokyo" data-label="Tokyo">TYO</button>
+      </div>
+    </div>
+
+    <div class="watch-container" id="watchContainer">
+      
+
+      <svg id="stark-watch" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" width="320" height="320">
+        <defs>
+          <radialGradient id="dialBg" cx="50%" cy="45%" r="55%">
+            <stop offset="0%"   stop-color="#1e1b17"/>
+            <stop offset="100%" stop-color="#0a0906"/>
+          </radialGradient>
+          <linearGradient id="caseRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#e8e4de"/>
+            <stop offset="25%"  stop-color="#c8c4bc"/>
+            <stop offset="50%"  stop-color="#f2eeea"/>
+            <stop offset="75%"  stop-color="#a0a09a"/>
+            <stop offset="100%" stop-color="#d4d0ca"/>
+          </linearGradient>
+          <linearGradient id="innerBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#b0acaa"/>
+            <stop offset="50%"  stop-color="#707068"/>
+            <stop offset="100%" stop-color="#a8a49e"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#f0d898"/>
+            <stop offset="50%"  stop-color="#c8a96e"/>
+            <stop offset="100%" stop-color="#9a7a48"/>
+          </linearGradient>
+          <radialGradient id="gearGrad1" cx="38%" cy="32%" r="65%">
+            <stop offset="0%"   stop-color="#3a3530"/>
+            <stop offset="100%" stop-color="#181410"/>
+          </radialGradient>
+          <radialGradient id="gearGrad2" cx="38%" cy="32%" r="65%">
+            <stop offset="0%"   stop-color="#2e2a26"/>
+            <stop offset="100%" stop-color="#141210"/>
+          </radialGradient>
+          <linearGradient id="handDark" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#dff6ff"/>
+            <stop offset="50%"  stop-color="#7fe8ff"/>
+            <stop offset="100%" stop-color="#dff6ff"/>
+          </linearGradient>
+
+
+          <linearGradient id="glintGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="rgba(255,255,255,0.20)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+          </linearGradient>
+          <filter id="gearShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="rgba(0,0,0,0.85)"/>
+          </filter>
+          <filter id="handShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="rgba(0,0,0,0.75)"/>
+          </filter>
+          <clipPath id="dialClip">
+            <circle cx="160" cy="160" r="126"/>
+          </clipPath>
+        </defs>
+
+        <!-- ── OUTER POLISHED CASE ── -->
+        <!-- <circle cx="160" cy="160" r="156" fill="url(#caseRing)"/>
+        <circle cx="160" cy="160" r="149" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+        <circle cx="160" cy="160" r="143" fill="url(#innerBezel)"/> -->
+        <circle cx="160" cy="160" r="138" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="1.2"/>
+
+        <!-- ── DIAL (dark, near-transparent so movement shows) ── -->
+        <circle cx="160" cy="160" r="135" fill="url(#dialBg)"/>
+
+        <!-- ── SKELETON MOVEMENT (visible through open dial) ── -->
+        <g clip-path="url(#dialClip)">
+
+          <!-- Grid bridges engraved texture -->
+          <line x1="40"  y1="125" x2="280" y2="125" stroke="rgba(200,169,110,0.06)" stroke-width="0.6"/>
+          <line x1="40"  y1="195" x2="280" y2="195" stroke="rgba(200,169,110,0.06)" stroke-width="0.6"/>
+          <line x1="125" y1="40"  x2="125" y2="280" stroke="rgba(200,169,110,0.06)" stroke-width="0.6"/>
+          <line x1="195" y1="40"  x2="195" y2="280" stroke="rgba(200,169,110,0.06)" stroke-width="0.6"/>
+          <circle cx="160" cy="160" r="115" fill="none" stroke="rgba(200,169,110,0.05)" stroke-width="0.5"/>
+          <circle cx="160" cy="160" r="85"  fill="none" stroke="rgba(200,169,110,0.04)" stroke-width="0.5"/>
+
+          <!-- MAINSPRING BARREL (lower-left) -->
+          <g id="barrelGroup" style="transform-origin:97px 223px" filter="url(#gearShadow)">
+            <circle cx="97" cy="223" r="34" fill="url(#gearGrad1)" stroke="rgba(200,169,110,0.3)" stroke-width="1"/>
+            <circle cx="97" cy="223" r="27" fill="none" stroke="rgba(200,169,110,0.14)" stroke-width="0.8"/>
+            <circle cx="97" cy="223" r="20" fill="#0c0a08" stroke="rgba(200,169,110,0.22)" stroke-width="0.8"/>
+            <g id="barrelTeeth"></g>
+            <!-- Coil springs inside -->
+            <circle cx="97" cy="223" r="14" fill="none" stroke="rgba(200,169,110,0.35)" stroke-width="1.3" stroke-dasharray="7 3.5"/>
+            <circle cx="97" cy="223" r="9"  fill="none" stroke="rgba(200,169,110,0.22)" stroke-width="1"   stroke-dasharray="5 3.5"/>
+            <circle cx="97" cy="223" r="4"  fill="rgba(200,169,110,0.55)"/>
+          </g>
+
+          <!-- CENTRE WHEEL (intermediate, center-left) -->
+          <g id="gear1Group" style="transform-origin:150px 202px" filter="url(#gearShadow)">
+            <circle cx="150" cy="202" r="19" fill="url(#gearGrad2)" stroke="rgba(200,169,110,0.22)" stroke-width="0.8"/>
+            <circle cx="150" cy="202" r="14" fill="none" stroke="rgba(200,169,110,0.12)" stroke-width="0.6"/>
+            <circle cx="150" cy="202" r="7"  fill="#0c0a08" stroke="rgba(200,169,110,0.22)" stroke-width="0.6"/>
+            <g stroke="rgba(200,169,110,0.38)" stroke-width="1.4">
+              <line x1="150" y1="188" x2="150" y2="196"/>
+              <line x1="150" y1="208" x2="150" y2="216"/>
+              <line x1="136" y1="202" x2="144" y2="202"/>
+              <line x1="156" y1="202" x2="164" y2="202"/>
+              <line x1="140" y1="192" x2="144.8" y2="196.8"/>
+              <line x1="155.2" y1="207.2" x2="160" y2="212"/>
+            </g>
+            <circle cx="150" cy="202" r="3" fill="url(#goldGrad)"/>
+          </g>
+
+          <!-- THIRD WHEEL (upper-right) -->
+          <g id="gear2Group" style="transform-origin:106px 108px" filter="url(#gearShadow)">
+            <circle cx="106" cy="108" r="17" fill="url(#gearGrad2)" stroke="rgba(200,169,110,0.2)" stroke-width="0.8"/>
+            <circle cx="106" cy="108" r="12" fill="none" stroke="rgba(200,169,110,0.1)" stroke-width="0.6"/>
+            <circle cx="106" cy="108" r="5.5" fill="#0c0a08" stroke="rgba(200,169,110,0.2)" stroke-width="0.6"/>
+            <g stroke="rgba(200,169,110,0.32)" stroke-width="1.2">
+              <line x1="106" y1="91"  x2="106" y2="97"/>
+              <line x1="106" y1="119" x2="106" y2="125"/>
+              <line x1="89"  y1="108" x2="95"  y2="108"/>
+              <line x1="117" y1="108" x2="123" y2="108"/>
+              <line x1="97.5" y1="99.5" x2="101.5" y2="103.5"/>
+              <line x1="110.5" y1="112.5" x2="114.5" y2="116.5"/>
+            </g>
+            <circle cx="106" cy="108" r="2.5" fill="url(#goldGrad)"/>
+          </g>
+
+          <!-- ESCAPE WHEEL (right, intricate) -->
+          <g id="escapeGroup" style="transform-origin:220px 185px" filter="url(#gearShadow)">
+            <circle cx="220" cy="185" r="23" fill="url(#gearGrad1)" stroke="rgba(200,169,110,0.28)" stroke-width="0.8"/>
+            <circle cx="220" cy="185" r="17" fill="none" stroke="rgba(200,169,110,0.12)" stroke-width="0.6"/>
+            <circle cx="220" cy="185" r="8"  fill="#0c0a08" stroke="rgba(200,169,110,0.2)" stroke-width="0.6"/>
+            <g id="escTeeth"></g>
+            <g stroke="rgba(200,169,110,0.28)" stroke-width="1.1">
+              <line x1="220" y1="168" x2="220" y2="176"/>
+              <line x1="220" y1="194" x2="220" y2="202"/>
+              <line x1="203" y1="185" x2="211" y2="185"/>
+              <line x1="229" y1="185" x2="237" y2="185"/>
+              <line x1="207.9" y1="172.9" x2="213.1" y2="178.1"/>
+              <line x1="226.9" y1="191.9" x2="232.1" y2="197.1"/>
+              <line x1="232.1" y1="172.9" x2="226.9" y2="178.1"/>
+              <line x1="213.1" y1="191.9" x2="207.9" y2="197.1"/>
+            </g>
+            <circle cx="220" cy="185" r="3" fill="url(#goldGrad)"/>
+          </g>
+
+          <!-- PALLET FORK (anchor shape) -->
+          <g id="palletGroup" style="transform-origin:204px 157px" filter="url(#gearShadow)">
+            <path d="M204,147 L207,163 L221,171 L207,167 L204,176 L201,167 L187,171 L201,163 Z"
+                  fill="rgba(40,36,30,0.95)" stroke="rgba(200,169,110,0.4)" stroke-width="0.9"/>
+            <circle cx="204" cy="147" r="4.5" fill="url(#goldGrad)"/>
+            <circle cx="204" cy="147" r="2"   fill="#0c0a08"/>
+          </g>
+
+          <!-- BALANCE WHEEL (upper area, oscillates) -->
+          <g id="balanceGroup" style="transform-origin:206px 102px" filter="url(#gearShadow)">
+            <circle cx="206" cy="102" r="29" fill="none" stroke="rgba(200,169,110,0.55)" stroke-width="2.2"/>
+            <circle cx="206" cy="102" r="25" fill="rgba(14,12,9,0.55)" stroke="rgba(200,169,110,0.14)" stroke-width="0.6"/>
+            <!-- Cross spokes -->
+            <line x1="206" y1="73"  x2="206" y2="131" stroke="rgba(200,169,110,0.55)" stroke-width="1.6"/>
+            <line x1="177" y1="102" x2="235" y2="102" stroke="rgba(200,169,110,0.55)" stroke-width="1.6"/>
+            <!-- Hairspring coils -->
+            <circle cx="206" cy="102" r="11" fill="none" stroke="rgba(200,169,110,0.28)" stroke-width="0.8" stroke-dasharray="20 9"/>
+            <circle cx="206" cy="102" r="7"  fill="none" stroke="rgba(200,169,110,0.20)" stroke-width="0.7" stroke-dasharray="13 7"/>
+            <!-- Center jewel -->
+            <circle cx="206" cy="102" r="3.5" fill="url(#goldGrad)"/>
+            <circle cx="206" cy="102" r="1.8" fill="#0c0a08"/>
+            <!-- Timing mass screws on rim (4) -->
+            <circle cx="206" cy="73"  r="2.2" fill="url(#goldGrad)"/>
+            <circle cx="206" cy="131" r="2.2" fill="url(#goldGrad)"/>
+            <circle cx="177" cy="102" r="2.2" fill="url(#goldGrad)"/>
+            <circle cx="235" cy="102" r="2.2" fill="url(#goldGrad)"/>
+          </g>
+
+          <!-- AUTOMATIC OSCILLATING WEIGHT (half-moon rotor) -->
+          <g id="rotorGroup" style="transform-origin:160px 160px">
+            <!-- Weighted half-disc -->
+            <path d="M160,160 m-85,0 a85,85 0 0,1 170,0 Z"
+                  fill="rgba(70,64,58,0.42)" stroke="rgba(200,169,110,0.35)" stroke-width="1.6"/>
+            <!-- Decoration rings on rotor -->
+            <circle cx="160" cy="160" r="85" fill="none" stroke="rgba(200,169,110,0.22)" stroke-width="1" stroke-dasharray="22 9"/>
+            <circle cx="160" cy="160" r="72" fill="none" stroke="rgba(200,169,110,0.12)" stroke-width="0.7"/>
+            <!-- Rotor spine -->
+            <!-- <line x1="160" y1="76" x2="160" y2="244" stroke="rgba(200,169,110,0.40)" stroke-width="2.6" stroke-linecap="round"/> -->
+            <!-- Rotor centre bearing -->
+            <circle cx="160" cy="160" r="10" fill="rgba(200,169,110,0.08)" stroke="rgba(200,169,110,0.25)" stroke-width="1"/>
+            <circle cx="160" cy="160" r="6"  fill="url(#gearGrad1)" stroke="rgba(200,169,110,0.45)" stroke-width="0.8"/>
+            <circle cx="160" cy="160" r="3.5" fill="#0c0a08"/>
+          </g>
+        </g>
+
+        <!-- Dial markers are generated in script.js so all 60 positions stay evenly spaced. -->
+        <g id="minute-ticks"></g>
+
+        <!-- ── BRAND TEXT ── -->
+        <text x="160" y="132" font-family="'Cormorant Garamond',serif" font-size="11" fill="rgba(0,229,255,0.92)" text-anchor="middle" letter-spacing="4.5" font-weight="600">STARK</text>
+        <text x="160" y="144" font-family="'DM Sans',sans-serif" font-size="6" fill="rgba(180,245,255,0.82)" text-anchor="middle" letter-spacing="2.5">AUTOMATIC</text>
+
+        <!-- ── HANDS ── -->
+
+        <!-- SECOND HAND -->
+        <g id="second-hand" filter="url(#handShadow)" style="transform-origin:160px 160px">
+          <line x1="160" y1="58"  x2="160" y2="210" stroke="rgba(240,240,240,0.92)" stroke-width="0.9" stroke-linecap="round"/>
+          <line x1="160" y1="58"  x2="160" y2="90"  stroke="#e03030" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="160" cy="200" r="4.5" fill="#e03030"/>
+          <circle cx="160" cy="200" r="2"   fill="rgba(0,0,0,0.55)"/>
+        </g>
+
+        <!-- MINUTE HAND (skeleton open baton) -->
+        <g id="minute-hand" filter="url(#handShadow)" style="transform-origin:160px 160px">
+          <polygon points="157.5,74 162.5,74 162.2,160 157.8,160" fill="url(#handDark)"/>
+          <polygon points="158.2,74 161.8,74 160,60"              fill="url(#goldGrad)"/>
+          <polygon points="158.9,84 161.1,84 160.8,152 159.2,152" fill="rgba(12,10,8,0.75)"/>
+        </g>
+
+        <!-- HOUR HAND (skeleton open baton) -->
+        <g id="hour-hand" filter="url(#handShadow)" style="transform-origin:160px 160px">
+          <polygon points="156.5,100 163.5,100 163,160 157,160" fill="url(#handDark)"/>
+          <polygon points="157.2,100 162.8,100 160,88"          fill="url(#goldGrad)"/>
+          <polygon points="158.2,109 161.8,109 161.2,152 158.8,152" fill="rgba(12,10,8,0.75)"/>
+        </g>
+
+        <!-- CENTRE CAP -->
+        <circle cx="160" cy="160" r="6.5" fill="url(#goldGrad)"/>
+        <circle cx="160" cy="160" r="4"   fill="#0c0a08"/>
+        <circle cx="160" cy="160" r="1.8" fill="rgba(200,169,110,0.85)"/>
+
+        <!-- CRYSTAL GLARE -->
+        <ellipse cx="126" cy="116" rx="32" ry="14" fill="url(#glintGrad)" transform="rotate(-22 126 116)" opacity="0.55"/>
+        <ellipse cx="136" cy="108" rx="13" ry="5.5" fill="rgba(255,255,255,0.13)" transform="rotate(-22 136 108)"/>
+
+      </svg>
+
+    </div>
+
+    <span class="watch-label">STARK &middot; SKELETON &middot; AUTOMATIC &middot; 25 JEWELS</span>
+    
+    <div class="ai-response-panel">
+
+      <div class="response-header">
+        STARK AI RESPONSE
+      </div>
+
+      <div id="ai-response-text">
+        Waiting for conversation...
+      </div>
+
+    </div>
+
+
+  </div>
+
+  <!-- RIGHT: CONTENT -->
+  <div class="right-panel">
+    <p class="eyebrow">Next-generation AI</p>
+    <h1 class="headline">
+      Think <em>smarter.</em><br>
+      <strong>Move faster.</strong>
+    </h1>
+    <p class="subtext">
+      STARK AI is a precision-built conversational intelligence - crafted for professionals who demand clarity, depth, and speed in every interaction.
+    </p>
+    <div class="ai-core">
+
+    <button class="voice-glyph" type="button" aria-label="Start listening" aria-pressed="false">
+
+        <div class="siri-orb">
+
+            <div class="orb-liquid"></div>
+
+            <div class="orb-core"></div>
+
+            <div class="orb-ring"></div>
+
+            <div class="orb-ring delay"></div>
+
+        </div>
+
+    </button>
+
+
+    </div>
+
+  
+    <div class="cta-row">
+
+      
+<div class="cta-row">
+
+
+  <button onclick="testAI()" class="btn-primary">
+    Test AI
+  </button>
+
+  <button onclick="stopSpeaking()" class="btn-primary stop-btn">
+    Stop AI
+  </button>
+
+</div>
+
+
+
+    </div>
+
+
+  </div>
+
+</section>
+
+<div class="particles"></div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
