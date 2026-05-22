@@ -10,7 +10,6 @@ A futuristic AI assistant inspired by JARVIS and FRIDAY.
 - Speech recognition
 - AI responses using Ollama
 - Local LLM support
-- Dark/Light mode
 - Animated AI orb
 - Flask backend
 
